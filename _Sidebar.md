@@ -1,6 +1,6 @@
 ### Firestorm Robot Code
 
-**Start here**
+**Basics**
 - [Home](Home)
 - [Getting Started](Getting-Started)
 - [Robot Code Structure](Robot-Code-Structure)

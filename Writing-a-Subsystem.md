@@ -1,6 +1,6 @@
 # Writing a Subsystem
 
-This page builds one mechanism from nothing: a lift with a position loop, a limit switch, and stall
+The steps below build one mechanism: a lift with a position loop, a limit switch, and stall
 detection. Every step compiles and is tested off-robot.
 
 ## The mechanism
@@ -76,7 +76,7 @@ The limit switch is inverted because a switch wired to a digital port reads low 
     }
 ```
 
-The limit switch check goes in `act()`, not `sense()`, because it changes an output.
+The limit switch check changes an output, so it goes in `act()`.
 
 ## Step 3: a command
 

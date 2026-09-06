@@ -195,7 +195,7 @@ loop numbers contiguous
 dropped 0  bytes 812345
 ```
 
-| Line | What it tells you |
+| Line | Meaning |
 | --- | --- |
 | `max` far above `median` | Something blocked the loop. Compare the time against the events. |
 | `loop gaps` | Rows were dropped; the writer could not keep up |

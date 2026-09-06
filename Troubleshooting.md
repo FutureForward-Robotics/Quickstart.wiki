@@ -65,6 +65,5 @@ See [Limelight](Limelight) for the full table. The three most common:
 
 ## Asking for help
 
-Include the run log. `python3 tools/plot_run.py --latest` writes a single HTML file with the data, the
-charts, and the command timeline in it, which answers most questions about what the robot was doing
-without anyone having to guess.
+Include the run log. `python3 tools/plot_run.py --latest` writes a single HTML file containing the
+data, the charts, and the command timeline.

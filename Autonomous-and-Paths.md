@@ -138,7 +138,7 @@ public class AutoRedTwoGate extends TwoGateAuto {
 }
 ```
 
-Build paths in `configure()`, not during the run. Path construction allocates and does trigonometry,
+Build paths in `configure()`. Path construction allocates and does trigonometry,
 and doing it mid-match costs loop time.
 
 ## Carrying the pose into teleop
@@ -180,5 +180,5 @@ void everyLegStartsWhereTheLastOneEnded() {
 }
 ```
 
-Test the geometry, not the driving: leg continuity, control point order, which side a heading
+Test the geometry: leg continuity, control point order, which side a heading
 interpolates to, and that blue is where you expect.

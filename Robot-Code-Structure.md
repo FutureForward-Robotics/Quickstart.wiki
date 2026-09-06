@@ -23,8 +23,8 @@ this order:
 5. Call `configure()`.
 6. Open the run log and register signals.
 
-Steps 1 and 2 must happen before any subsystem is constructed, which is why `configure()` is a
-separate method rather than something you write in a constructor.
+Steps 1 and 2 must happen before any subsystem is constructed, so `configure()` runs after them and
+`initialize()` is final.
 
 > **Note**
 > Nothing moves during `initialize_loop()`, because `actAll()` is not called until Play. Sensors are
@@ -107,8 +107,8 @@ the same snapshot.
 Construction order sets the order of `sense()` and `act()` calls. It matters in one case: when a
 subsystem consumes a value another subsystem produced during its own `sense()`.
 
-The camera is the example. `Vision` hands the drivetrain's heading to the Limelight, so it needs the
-heading from this loop rather than the previous one:
+`Vision` hands the drivetrain's heading to the Limelight, so it needs the heading from this loop
+rather than the previous one:
 
 ```java
 robot = new Robot(hardwareMap, alliance());        // builds Drive
@@ -119,7 +119,7 @@ fusion = new PoseFusion(vision, robot.drive, robot.drive::setPose, System::nanoT
 ## Per-loop computation
 
 Some code reads no hardware and writes no outputs. An aiming solver that converts a robot position
-into a turret angle is an example. This is not a subsystem. Make it a plain class that recomputes at
+into a turret angle is an example. Write it as a plain class that recomputes at
 most once per loop:
 
 ```java
@@ -155,7 +155,7 @@ Every getter calls `solve()` first. The first caller in a loop pays for the comp
 read stored values. Because the guard compares against the loop counter, the answer can never be
 stale, and two callers in the same loop cannot get answers computed from different sensor data.
 
-Three rules make this work:
+Requirements:
 
 - Keep the fields private. A getter that returns a field without calling `solve()` silently serves
   the previous loop's answer.

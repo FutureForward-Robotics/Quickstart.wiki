@@ -38,8 +38,8 @@ public Command to(double ticks) {
 When a new command requires a subsystem that is already claimed, the scheduler cancels the running
 command first, calling its `end(true)`. The new command then starts.
 
-A command that requires nothing never preempts anything. That is the right choice for a command that
-only nudges a value, such as a trim adjustment.
+A command that requires nothing never preempts anything. Use it for a command that only nudges a
+value, such as a trim adjustment.
 
 ## Default commands
 

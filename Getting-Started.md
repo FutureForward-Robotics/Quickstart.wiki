@@ -9,7 +9,7 @@
 | Gradle | 9.1.0, supplied by the wrapper |
 | Android SDK | Compile SDK 34, minimum SDK 24 |
 
-The project compiles to Java 8 bytecode, which is what the Robot Controller runs. JDK 17 is only
+The project compiles to Java 8 bytecode, which the Robot Controller runs. JDK 17 is only
 needed to run the build itself.
 
 ## Cloning
@@ -73,9 +73,9 @@ tools/                      log retrieval and plotting scripts
 docs/                       short-form documentation
 ```
 
-## Your first change
+## First change
 
-A safe first task is adding a signal to the run log, because it affects nothing else.
+Adding a signal to the run log is a safe first change. It affects nothing else.
 
 1. Open a subsystem in `subsystems/`.
 2. Find its `logSignals` method, or add one.

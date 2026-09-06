@@ -99,12 +99,12 @@ will not behave correctly under the runner. Pass `runner`-driven time or an `Ato
 
 ## Assertions
 
-A test should fail if the behavior it names is broken. This is easy to get wrong: if the value you
-assert is also produced by a different code path, the test passes even when the mechanism is broken.
+A test should fail if the behavior it names is broken. If the value you assert is also produced by a
+different code path, the test passes even when the mechanism is broken.
 
-The two-phase loop is the clearest example. Checking that sense ran before act by asserting the stored
-sensor value does not work, because `sense()` stores it in either order. The distinguishing value is
-the output, because that is computed from the reading:
+The two-phase loop is an example. Checking that sense ran before act by asserting the stored
+sensor value does not work, because `sense()` stores it in either order. The motor output is computed
+from the reading, so it differs between the two orderings:
 
 ```java
 motor.setEncoder(700);
@@ -114,22 +114,20 @@ assertEquals(700, lift.position(), 1);        // true in both orderings
 assertEquals(-1.0, motor.getPower(), 1e-9);   // only true if sense ran first
 ```
 
-Some habits that keep tests honest:
+Habits that keep tests honest:
 
 - After writing a test for a bug, break the fix on purpose and confirm the test fails.
 - Prefer an exact expected value over an inequality. `>= 3` passes when the answer is 4, and a
   regression that fires a command twice is exactly that kind of change.
-- Assert on observable behavior, not on a value you just passed in. Re-asserting a constructor
-  argument tests nothing.
+- Assert on observable behavior. Re-asserting a constructor argument tests nothing.
 - Use a real boundary. A test that never reaches a limit does not test the limit.
 
 ## Limitations
 
-The fakes are deliberately simple. They do not model motor inertia, battery sag under load, encoder
-noise, backlash, or bus timing.
+The fakes model a small subset of hardware behavior. They do not cover motor inertia, battery sag
+under load, encoder noise, backlash, or bus timing.
 
 `FakeMotor` stores `RunMode` but does not act on it, so a missing `RUN_WITHOUT_ENCODER` after an
 encoder reset passes off the robot and stalls on it.
 
-A passing test means the logic is right. It does not mean the mechanism works. You still have to test
-on the field.
+A passing test checks the logic. Mechanism behavior still needs a run on the field.

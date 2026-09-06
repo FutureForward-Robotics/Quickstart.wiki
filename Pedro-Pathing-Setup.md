@@ -39,7 +39,7 @@ public class Constants {
 ```
 
 Tuning fills this in: the drivetrain type and motor names, the localizer, mass, and the PIDF
-coefficients the tuners produce. Until then the follower will drive, badly.
+coefficients the tuners produce. Until then the follower drives badly.
 
 `Drive` calls `Constants.createFollower(hardwareMap)`, so this is the only place the follower is
 built.
@@ -51,7 +51,7 @@ where the odometry pods sit, so a rebuild invalidates them.
 
 The tuning OpModes appear on the Driver Station in a Panels menu, grouped into Localization,
 Automatic, and Manual sections. Follow the [Pedro Pathing
-documentation](https://pedropathing.com/) for the procedure of each one. The order that matters:
+documentation](https://pedropathing.com/) for the procedure of each one. Run them in this order:
 
 1. **Localization.** Get the robot's reported position correct first. Nothing downstream can work
    before this. Push the robot a measured distance forward and sideways, and confirm the reported
@@ -83,7 +83,7 @@ These are shared by every path built without explicit constraints.
 > given to a `PathBuilder` does not survive. `PathBuilder.setBrakingStrength` appears to work only
 > because it mutates the shared instance, which changes braking for every path.
 >
-> This is why `Route` has no per-leg braking option. `RouteTest` includes a test that fails if a
+> `Route` therefore has no per-leg braking option. `RouteTest` includes a test that fails if a
 > future Pedro version changes the behavior.
 
 ## Checking versions against upstream

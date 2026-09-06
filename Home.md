@@ -4,8 +4,8 @@ Documentation for the robot code in
 [FutureForward-Robotics/Quickstart](https://github.com/FutureForward-Robotics/Quickstart).
 
 The repository is a fork of [Pedro-Pathing/Quickstart](https://github.com/Pedro-Pathing/Quickstart),
-which is based on the FIRST Tech Challenge `FtcRobotController` app. Pedro Pathing is a Gradle
-dependency, not source in this repository.
+which is based on the FIRST Tech Challenge `FtcRobotController` app. Pedro Pathing arrives as a
+Gradle dependency.
 
 ## Contents
 

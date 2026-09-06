@@ -4,14 +4,14 @@ The Limelight 3A runs its own vision processing and reports results to the Robot
 repository wraps it in `Vision`, which reads the camera once per loop, and `PoseFusion`, which uses
 the camera's position estimate to correct odometry.
 
-The camera supports two uses with very different setup requirements.
+The camera supports two uses with different setup requirements.
 
 **Aiming** needs the camera named in the robot configuration and a pipeline selected. The camera
 reports the angle to what it sees and you turn until that angle is zero.
 
 **Field position** needs the field map, the camera's mounting offsets, and a robot heading that agrees
-with the field coordinate system. If any of those is wrong the camera reports a position that looks
-reasonable and is not correct.
+with the field coordinate system. If any of those is wrong the camera reports an incorrect position
+that still looks plausible. Do this second, and check it before you rely on it.
 
 ## Setup
 
@@ -115,22 +115,21 @@ sample = camera.read();
 ```
 
 MegaTag2 solves position using the heading it was last given, so the order matters. Two
-mistakes are easy here and both produce plausible wrong answers:
+mistakes produce plausible wrong answers:
 
 - Reading before orienting. The solver uses whatever heading it had, or none.
 - Passing radians. The API takes degrees.
 
-The frame that comes back was captured before this call, so it reflects the previous heading. That is
-inherent to a camera that runs its own pipeline, and it is one reason positions are treated as
-approximate.
+The frame that comes back was captured before this call, so it reflects the previous heading. A
+camera that runs its own pipeline works this way, and positions are treated as approximate.
 
 Because MegaTag2 is given the heading and solves against it, the heading it returns is close to the
 one it was handed. A heading correction has to come from MegaTag1, which this wrapper does not carry.
 
 ## Correcting odometry
 
-Odometry drifts over a match. The camera does not drift but is noisier, and it reports where the robot
-was when the frame was captured. `PoseFusion` combines them.
+Odometry drifts over a match. Camera estimates do not drift, but they are noisier, and each one
+describes the moment its frame was captured. `PoseFusion` combines them.
 
 ```java
 fusion = new PoseFusion(vision, robot.drive, robot.drive::setPose, System::nanoTime);
@@ -212,13 +211,13 @@ Press Y to set odometry to the camera estimate in one step. It refuses above 4 i
 
 ## Kalman filtering
 
-`PoseFusion` applies a fixed gain rather than running a Kalman filter.
+`PoseFusion` applies a fixed gain.
 
-Compute is not the constraint. A three-state planar filter costs well under a microsecond per loop on
-this hardware.
+A three-state planar filter costs well under a microsecond per loop on this hardware, so compute does
+not decide this.
 
-Pedro owns the pose. The follower drives on `PoseTracker.getPose()`, and the only way to use an
-outside estimate is to write it back through `setPose`, so any filter produces a correction whatever
+Pedro owns the pose. The follower drives on `PoseTracker.getPose()`, and an outside estimate
+reaches it only by writing back through `setPose`, so any filter produces a correction whatever
 its internals.
 
 A Kalman filter weighs measurement noise against process noise, and neither has been measured on this
