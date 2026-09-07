@@ -7,6 +7,20 @@ Every OpMode records a log while it runs. Afterwards you copy the logs to a comp
 Logging is automatic. `ForwardOpMode` opens a log during init, writes one row per loop, and closes it
 on stop.
 
+Some columns appear without being registered:
+
+| Column | Contents |
+| --- | --- |
+| `loop.hz` | Measured loop rate |
+| `loop.inputsMs` | Bulk cache clear and gamepad reads |
+| `loop.senseMs` | Every subsystem's `sense()` |
+| `loop.schedulerMs` | Button bindings and command bodies |
+| `loop.actMs` | Every subsystem's `act()` |
+| `<name>.senseMs`, `<name>.actMs` | Per subsystem, named from the class |
+
+The phase columns sum to slightly less than the loop period; the remainder is the log write and the
+SDK's own loop. Together they name the mechanism costing loop rate, which is otherwise guesswork.
+
 To record a value, add a line to the subsystem's `logSignals`:
 
 ```java

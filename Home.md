@@ -31,6 +31,7 @@ Reference pages:
 ## Commands
 
 ```
+python3 tools/deploy.py                   # upload over wifi
 ./gradlew :TeamCode:test                  # run the off-robot tests
 ./gradlew :TeamCode:assembleDebug         # build the app
 python3 tools/pull_logs.py                # copy run logs off the robot

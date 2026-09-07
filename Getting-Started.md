@@ -38,6 +38,16 @@ Or press the Run button in Android Studio with `TeamCode` selected.
 2. Connect your computer to the Control Hub's wifi network, or plug into it by USB.
 3. In Android Studio, select the `TeamCode` configuration and press Run.
 
+On macOS the REV Hardware Client is unavailable, so the adb connection has to be made by hand.
+`tools/deploy.py` does that and installs in one step:
+
+```
+python3 tools/deploy.py
+```
+
+See [tools/README.md](https://github.com/FutureForward-Robotics/Quickstart/blob/master/tools/README.md)
+for the options.
+
 The app installs and restarts. Your OpModes appear on the Driver Station under the group name given in
 the `@TeleOp` or `@Autonomous` annotation.
 
