@@ -111,11 +111,12 @@ A limit is a modifier taken from the config variable it changes:
 
 ```java
 drive.follow(route.lineTo(Waypoints.SCORE)
-        .with(Constants.algorithmConfig.maxPathSpeed.at(20.0)));
+        .with(Constants.algorithmConfig.maxPathSpeed.at(0.5)));
 ```
 
-That caps the leg at 20 inches per second and puts the previous limit back when the path ends, so
-one slow leg does not affect the next.
+That holds the leg to half the robot's top speed and puts the previous limit back when the path
+ends, so one slow leg does not affect the next. `maxPathSpeed` is a fraction of what the robot can
+do. For an absolute limit use `maxVelocityConstraint`, in inches per second.
 
 Pedro 2.x had no working equivalent. A `PathConstraints` object handed to a `PathBuilder` was
 overwritten by a shared static default when the chain was built, and `setBrakingStrength` only

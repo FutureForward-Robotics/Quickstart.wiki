@@ -114,11 +114,13 @@ A limit is a modifier, taken from the config variable it changes and applied to 
 
 ```java
 drive.follow(route.lineTo(Waypoints.SCORE)
-        .with(Constants.algorithmConfig.maxPathSpeed.at(20.0)));
+        .with(Constants.algorithmConfig.maxPathSpeed.at(0.5)));
 ```
 
-The cap applies while that path runs and reverts when it ends, so it cannot leak into the next leg.
-`RouteTest` pins that behaviour.
+`maxPathSpeed` is a fraction of the robot's top speed, so that leg runs at half pace.
+`maxVelocityConstraint` takes inches per second instead. Either way the limit applies while that
+path runs and reverts when it ends, so it cannot leak into the next leg. `RouteTest` pins that
+behaviour.
 
 > **Warning**
 > `Path.linear` takes the END heading first: `linear(a, b)` starts at `b` and finishes at `a`. This
