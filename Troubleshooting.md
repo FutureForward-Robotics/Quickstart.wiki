@@ -16,6 +16,8 @@
 | --- | --- |
 | OpMode does not appear on the Driver Station | Missing `@TeleOp` or `@Autonomous`, the class is abstract, or the app did not install. |
 | Crash on Init naming a device | The name in `hardwareMap.get` does not match the robot configuration. Names are case sensitive. |
+| Tuning page loads, then says the tuning server disconnected | Port 12649 is not reachable. The page serves from 10158 but runs the session over a websocket on 12649. |
+| Tuning page does not load at all | Not on the robot's wifi, or the Robot Controller app is not running. The page is served by the app, so a restart drops it. |
 | `IllegalStateException: Config variable has not been set` | A Foresight value with no default was left unset in `Constants`. Twelve of them are mandatory; the follower throws while it is being built. |
 | `IllegalArgumentException: Too few control points` | A curve leg was given fewer than three points. `curveTo` needs at least one control point. |
 | `IllegalArgumentException: Default commands must require their subsystem` | A default command was built without passing the subsystem as a requirement. |

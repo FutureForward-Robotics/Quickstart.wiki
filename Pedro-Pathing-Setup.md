@@ -78,6 +78,12 @@ The Robot Controller serves the tuning page on port 10158 for as long as the app
 is no OpMode to select: join the robot's wifi and open `http://192.168.43.1:10158` on a Control
 Hub. The page starts the OpModes each tuner needs and walks you through every step.
 
+The page is a React app compiled into the library and served out of the app's own assets, so it
+needs no internet. Everything interactive runs over a second connection, a websocket on port
+**12649**, which is what carries the questions each tuner asks and the results it sends back. Both
+ports have to be reachable from your laptop: if 12649 is blocked the page loads and then reports
+that the tuning server disconnected.
+
 Run the tuners in this order:
 
 1. **Mecanum Drivetrain.** Spins each motor in turn so you can record which way it turns. Nothing
