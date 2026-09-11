@@ -8,6 +8,13 @@ radians, counter-clockwise positive.
 `Field.WIDTH_IN` holds the field size. `Field.normalize(double rad)` wraps an angle into
 `[-pi, pi)`.
 
+There are two heading ranges and they are not interchangeable. A `Pose` stores an absolute heading
+as `[0, 2pi)`, so `pose.heading()` is never negative. A heading *difference* uses `[-pi, pi)`, where
+the sign is the direction to turn and the magnitude is the shortest path, which is what
+`Field.normalize` is for. Every heading error in the code goes through it. Normalizing a value on
+its way into a `Pose` does nothing, because the constructor re-wraps it, so `Waypoint.heading` and
+`Waypoint.pose().heading()` report the same direction as different numbers below zero.
+
 The FIRST Tech Challenge field coordinate system is different: the origin is the center of the field
 and distances are metric. Only the camera reports positions that way, and `Field.toPedro` converts
 them. See [Limelight](Limelight).
