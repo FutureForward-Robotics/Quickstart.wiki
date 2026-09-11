@@ -21,8 +21,10 @@ to the wrong place, so settle it before writing waypoints.
 
 ## Drivetrain
 
-**4. Tune Pedro Pathing** and record the values in `Constants.java`. See
-[Pedro Pathing Setup](Pedro-Pathing-Setup). Do this after the drivetrain is mechanically finished.
+**4. Tune Pedro Pathing** with AutoTune, on the page the Robot Controller serves at port 10158, and
+paste each printed block into `Constants.java`. See [Pedro Pathing Setup](Pedro-Pathing-Setup). Do
+this after the drivetrain is mechanically finished. The Foresight numbers in the template are
+placeholders.
 
 **5. Measure the starting poses.** Each autonomous passes a starting waypoint to `Robot`. Measure
 where the robot actually sits against the wall.

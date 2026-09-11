@@ -24,7 +24,7 @@ Reference pages:
 | [Off-Robot Testing](Off-Robot-Testing) | Running the loop on your computer with fake hardware |
 | [Run Logs](Run-Logs) | Recording data on the robot and reviewing it afterward |
 | [Limelight](Limelight) | Camera setup, aiming, and correcting odometry |
-| [Pedro Pathing Setup](Pedro-Pathing-Setup) | Drivetrain tuning order |
+| [Pedro Pathing Setup](Pedro-Pathing-Setup) | Configuration, AutoTune order, per-path limits |
 | [New Season Checklist](New-Season-Checklist) | What to change when the game changes |
 | [Troubleshooting](Troubleshooting) | Build and runtime errors |
 

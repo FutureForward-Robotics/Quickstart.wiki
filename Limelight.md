@@ -110,7 +110,7 @@ yaw from degrees to wrapped radians.
 `Vision.sense()` sends the robot's heading to the camera and then reads a frame:
 
 ```java
-camera.orient(Math.toDegrees(motion.pose().getHeading()));
+camera.orient(Math.toDegrees(motion.pose().heading()));
 sample = camera.read();
 ```
 
@@ -216,7 +216,7 @@ Press Y to set odometry to the camera estimate in one step. It refuses above 4 i
 A three-state planar filter costs well under a microsecond per loop on this hardware, so compute does
 not decide this.
 
-Pedro owns the pose. The follower drives on `PoseTracker.getPose()`, and an outside estimate
+Pedro owns the pose. The follower drives on the pose its localizer reports, and an outside estimate
 reaches it only by writing back through `setPose`, so any filter produces a correction whatever
 its internals.
 

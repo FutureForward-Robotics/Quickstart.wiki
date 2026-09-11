@@ -75,7 +75,7 @@ TeamCode/src/main/java/org/firstinspires/ftc/teamcode/
         teleop/             driver-controlled OpModes and the button map
         auto/               autonomous OpModes
         test/               diagnostic OpModes
-    pedroPathing/           Pedro constants and tuning OpModes
+    pedroPathing/           Pedro configuration, and the AutoTune tuners
     subsystems/             one class per mechanism
     util/                   helpers with no hardware of their own
 TeamCode/src/test/java/...  off-robot tests and hardware fakes

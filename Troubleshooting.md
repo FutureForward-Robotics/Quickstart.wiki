@@ -4,7 +4,7 @@
 
 | Message | Cause |
 | --- | --- |
-| `Could not find com.pedropathing:ftc:...` | No internet on the first sync, or a version that does not exist. Check `build.dependencies.gradle` against the versions published on Pedro's maven. |
+| `Could not find com.pedropathing:revhub:...` | No internet on the first sync, or a version that does not exist. Pedro 3.x publishes to Maven Central; `com.pedropathing:ftc` stopped at 2.1.2 and was replaced by `revhub`. |
 | `Unsupported class file major version` | Wrong JDK. The build needs JDK 17. |
 | `Duplicate class com.arcrobotics.ftclib...` | FTCLib was added alongside SolversLib. Remove FTCLib. |
 | `cannot find symbol` after pulling | Gradle sync has not run. Sync in Android Studio, or run the Gradle command again. |
@@ -16,6 +16,8 @@
 | --- | --- |
 | OpMode does not appear on the Driver Station | Missing `@TeleOp` or `@Autonomous`, the class is abstract, or the app did not install. |
 | Crash on Init naming a device | The name in `hardwareMap.get` does not match the robot configuration. Names are case sensitive. |
+| `IllegalStateException: Config variable has not been set` | A Foresight value with no default was left unset in `Constants`. Twelve of them are mandatory; the follower throws while it is being built. |
+| `IllegalArgumentException: Too few control points` | A curve leg was given fewer than three points. `curveTo` needs at least one control point. |
 | `IllegalArgumentException: Default commands must require their subsystem` | A default command was built without passing the subsystem as a requirement. |
 | Nothing moves after Play | Nothing set a default command, or every command was cancelled. Check the events in the run log. |
 | A mechanism runs at Init | Something is writing outputs in `sense()`. Only `act()` writes, and `act()` does not run before Play. |

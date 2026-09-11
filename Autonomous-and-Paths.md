@@ -68,9 +68,9 @@ no gaps.
 ```java
 Route route = robot.drive.route(alliance(), Waypoints.START);
 
-PathChain first = route.lineTo(Waypoints.SCORE);
-PathChain toGate = route.curveTo(Waypoints.GATE, Waypoints.GATE_CONTROL);
-PathChain back = route.reversedCurveTo(Waypoints.SCORE, Waypoints.MID);
+Path first = route.lineTo(Waypoints.SCORE);
+Path toGate = route.curveTo(Waypoints.GATE, Waypoints.GATE_CONTROL);
+Path back = route.reversedCurveTo(Waypoints.SCORE, Waypoints.MID);
 ```
 
 | Method | Produces |
@@ -78,6 +78,7 @@ PathChain back = route.reversedCurveTo(Waypoints.SCORE, Waypoints.MID);
 | `lineTo(next)` | A straight leg |
 | `curveTo(next, via...)` | A Bezier curve through the control points |
 | `reversedCurveTo(next, via...)` | A curve driven backwards, heading following the tangent |
+| `continuousTo(next...)` | One path across several waypoints, braking only at the last |
 | `jumpTo(next)` | Moves the cursor without emitting a leg |
 
 Heading interpolation is chosen from the waypoints. If the two headings match, the heading is held
@@ -87,18 +88,42 @@ constant. Otherwise it interpolates linearly across the leg.
 pushed against a wall or having odometry re-seeded.
 
 > **Warning**
-> `curveTo` needs at least one control point. Pedro's `BezierCurve` catches its own error for a
-> two-point list, prints a stack trace, and continues with a degenerate curve, so a missing control
-> point produces strange driving rather than a clear failure.
+> `curveTo` needs at least one control point. Pedro throws `IllegalArgumentException: Too few
+> control points` when a curve gets fewer than three, so a missing control point fails the OpMode
+> at init instead of driving strangely.
 
-### Per-leg constraints are not available
+### Crossing several waypoints without stopping
 
-Pedro's `PathChain` constructor reassigns every path's constraints to a shared static default, so a
-constraint handed to the builder does not survive `build()`. `PathBuilder.setBrakingStrength` appears
-to work only because it mutates that shared instance, which changes braking for every path in the
-process.
+Following one leg at a time means the robot brakes at every waypoint. `continuousTo` returns a
+single path whose segments each keep their own heading interpolation, so the robot brakes once, at
+the end:
 
-`RouteTest` contains a test that fails if a future Pedro version changes this.
+```java
+drive.follow(route.continuousTo(Waypoints.MID, Waypoints.GATE, Waypoints.SCORE));
+```
+
+Use it wherever nothing has to happen at the intermediate waypoints. If a mechanism has to act
+there, keep separate legs.
+
+`Paths.through(poses...)` is a different thing: it smooths one curve through the poses and takes a
+single heading interpolation for the whole path, so the waypoints' own headings are lost.
+
+### Per-leg limits
+
+A limit is a modifier, taken from the config variable it changes and applied to the path:
+
+```java
+drive.follow(route.lineTo(Waypoints.SCORE)
+        .with(Constants.algorithmConfig.maxPathSpeed.at(20.0)));
+```
+
+The cap applies while that path runs and reverts when it ends, so it cannot leak into the next leg.
+`RouteTest` pins that behaviour.
+
+> **Warning**
+> `Path.linear` takes the END heading first: `linear(a, b)` starts at `b` and finishes at `a`. This
+> is the reverse of Pedro 2.x's `setLinearHeadingInterpolation(start, end)`. `Route` hides it, but
+> code that builds paths directly has to get the order right.
 
 ## Writing an autonomous
 
@@ -162,21 +187,18 @@ teleop run started twice in a row resumes from the first run's final pose.
 
 ## Testing routes
 
-`Route` can be built with a null follower, because Pedro's `PathBuilder.build()` never dereferences
-it. That makes route geometry testable off-robot:
+`Route` needs no follower at all: a leg is a plain `Path`. That makes route geometry testable
+off-robot:
 
 ```java
 @Test
 void everyLegStartsWhereTheLastOneEnded() {
-    Route route = Route.from(null, Alliance.RED, Waypoints.START);
+    Route route = Route.from(Alliance.RED, Waypoints.START);
 
-    PathChain first = route.lineTo(Waypoints.SCORE);
-    PathChain second = route.lineTo(Waypoints.GATE);
+    Path first = route.lineTo(Waypoints.SCORE);
+    Path second = route.lineTo(Waypoints.GATE);
 
-    assertEquals(
-            first.getPath(0).getLastControlPoint().getX(),
-            second.getPath(0).getFirstControlPoint().getX(),
-            1e-9);
+    assertEquals(first.curve.endPoint().x(), second.curve.startPoint().x(), 1e-9);
 }
 ```
 
